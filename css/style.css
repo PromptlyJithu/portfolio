@@ -1,0 +1,1461 @@
+/* ==========================================================================
+   1. CSS VARIABLES & THEME PALETTE
+   Primary Palette: Deep Navy (#0B132B) + Warm Orange (#FF7A30)
+   ========================================================================== */
+:root {
+    --bg-primary: #0B132B;
+    --bg-secondary: #1C2541;
+    --bg-card-hover: #243054;
+    --accent-primary: #FF7A30;
+    --accent-secondary: #F4A261;
+    --text-main: #FFFFFF;
+    --text-muted: #B8C1D1;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --nav-bg: rgba(11, 19, 43, 0.88);
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition: 0.3s ease;
+}
+
+/* Light Mode Variables (Toggled via JavaScript) */
+[data-theme="light"] {
+    --bg-primary: #F4F7FB;
+    --bg-secondary: #FFFFFF;
+    --bg-card-hover: #F9FAFC;
+    --accent-primary: #E8631A;
+    --accent-secondary: #D9823B;
+    --text-main: #0B132B;
+    --text-muted: #4A5568;
+    --border-color: rgba(11, 19, 43, 0.1);
+    --shadow-soft: 0 10px 25px rgba(11, 19, 43, 0.08);
+    --nav-bg: rgba(244, 247, 251, 0.9);
+}
+
+/* ==========================================================================
+   2. RESET & BASE TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3. REUSABLE COMPONENTS (Cards, Buttons, Section Headers)
+   ========================================================================== */
+.card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 122, 48, 0.45);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 52px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent-secondary);
+    background: rgba(255, 122, 48, 0.12);
+    border: 1px solid rgba(255, 122, 48, 0.3);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.accent-text {
+    color: var(--accent-primary);
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(255, 122, 48, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 122, 48, 0.45);
+}
+
+.btn-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.btn-outline:hover {
+    background: var(--accent-primary);
+    color: #FFFFFF;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+.btn-ghost:hover {
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+/* ==========================================================================
+   4. NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition);
+}
+
+.nav-container {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.logo-bracket,
+.logo-dot {
+    color: var(--accent-primary);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    position: relative;
+    padding: 6px 0;
+    transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-primary);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-primary);
+    border-radius: 2px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--accent-secondary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* Show sun in dark mode, moon in light mode */
+[data-theme="dark"] .icon-moon {
+    display: none;
+}
+
+[data-theme="light"] .icon-sun {
+    display: none;
+}
+
+/* Mobile Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.hamburger .bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   5. HERO SECTION & FLOATING ELEMENTS
+   ========================================================================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 110px;
+    overflow: hidden;
+    background: radial-gradient(circle at 85% 20%, rgba(255, 122, 48, 0.14), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(244, 162, 97, 0.1), transparent 45%);
+}
+
+/* Floating Code Symbols */
+.hero-bg-elements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.float-symbol {
+    position: absolute;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+    color: var(--accent-primary);
+    opacity: 0.12;
+    user-select: none;
+    animation: floatCode 8s ease-in-out infinite;
+}
+
+.s1 {
+    top: 18%;
+    left: 6%;
+    font-size: 2rem;
+    animation-delay: 0s;
+}
+
+.s2 {
+    top: 72%;
+    left: 10%;
+    font-size: 1.8rem;
+    animation-delay: 1.5s;
+}
+
+.s3 {
+    top: 24%;
+    right: 44%;
+    font-size: 1.3rem;
+    animation-delay: 2.2s;
+}
+
+.s4 {
+    bottom: 16%;
+    left: 45%;
+    font-size: 1.5rem;
+    animation-delay: 3s;
+}
+
+.s5 {
+    top: 15%;
+    right: 8%;
+    font-size: 1.6rem;
+    animation-delay: 1s;
+}
+
+.s6 {
+    bottom: 20%;
+    right: 6%;
+    font-size: 1.9rem;
+    animation-delay: 2.5s;
+}
+
+@keyframes floatCode {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(6deg);
+    }
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    margin-bottom: 20px;
+}
+
+.pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    box-shadow: 0 0 0 0 rgba(255, 122, 48, 0.7);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 122, 48, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 122, 48, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 122, 48, 0);
+    }
+}
+
+.hero-title {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    color: var(--accent-secondary);
+    min-height: 2rem;
+    margin-bottom: 18px;
+}
+
+.cursor {
+    color: var(--accent-primary);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.hero-description {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.hero-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all var(--transition);
+}
+
+.social-pill:hover {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+}
+
+/* Profile Card */
+.profile-card {
+    background: linear-gradient(160deg, var(--bg-secondary), rgba(255, 122, 48, 0.08));
+    border: 1px solid rgba(255, 122, 48, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    max-width: 370px;
+    margin: 0 auto;
+}
+
+.profile-img-wrapper {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 122, 48, 0.4);
+    margin-bottom: 18px;
+    aspect-ratio: 1 / 1;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--bg-primary);
+    padding: 12px 16px;
+    border-radius: 10px;
+}
+
+.meta-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.meta-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-secondary);
+}
+
+.meta-divider {
+    width: 1px;
+    height: 28px;
+    background-color: var(--border-color);
+}
+
+/* ==========================================================================
+   6. ABOUT ME SECTION
+   ========================================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.about-story {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-story h3 {
+    font-size: 1.45rem;
+    margin-bottom: 16px;
+    color: var(--accent-secondary);
+}
+
+.about-story p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.about-story strong {
+    color: var(--text-main);
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.highlight-box {
+    background-color: var(--bg-primary);
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-primary);
+}
+
+.highlight-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-primary);
+    margin-bottom: 4px;
+}
+
+.highlight-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.pillar-card {
+    padding: 22px;
+}
+
+.pillar-icon {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: rgba(255, 122, 48, 0.14);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+}
+
+.pillar-card h4 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.pillar-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. TECHNICAL SKILLS SECTION (EDITABLE)
+   ========================================================================== */
+.skills-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 24px;
+}
+
+.skill-category-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.skill-cat-header h3 {
+    font-size: 1.12rem;
+    color: var(--accent-secondary);
+}
+
+.skill-count {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--bg-primary);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.skill-item {
+    background-color: var(--bg-primary);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.skill-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.skill-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.skill-level-badge {
+    font-size: 0.72rem;
+    font-family: 'Fira Code', monospace;
+    color: var(--accent-secondary);
+    background: rgba(244, 162, 97, 0.14);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.skill-bar-track {
+    width: 100%;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+[data-theme="light"] .skill-bar-track {
+    background-color: rgba(11, 19, 43, 0.08);
+}
+
+.skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 999px;
+}
+
+.remove-skill-btn {
+    background: rgba(255, 82, 82, 0.16);
+    color: #FF6B6B;
+    border: 1px solid rgba(255, 82, 82, 0.35);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.remove-skill-btn:hover {
+    background: #FF6B6B;
+    color: #FFFFFF;
+}
+
+/* Add Skill Mini Form (Visible in Edit Mode) */
+.add-skill-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.add-skill-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   8. ACHIEVEMENTS SECTION (SPECIAL VISUAL SPOTLIGHT)
+   ========================================================================== */
+.achievements-spotlight {
+    background: linear-gradient(180deg, rgba(28, 37, 65, 0.65), rgba(11, 19, 43, 0.9));
+    border: 1px solid rgba(255, 122, 48, 0.32);
+    border-radius: 24px;
+    padding: 48px 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .achievements-spotlight {
+    background: linear-gradient(180deg, #FFFFFF, #F8FAFC);
+}
+
+.spotlight-tag {
+    background: linear-gradient(135deg, rgba(255, 122, 48, 0.22), rgba(244, 162, 97, 0.22));
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.placeholder-notice {
+    margin-top: 16px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: rgba(244, 162, 97, 0.12);
+    border: 1px dashed var(--accent-secondary);
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--accent-primary);
+    color: #FFFFFF;
+    border-color: var(--accent-primary);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 22px;
+}
+
+.achievement-card {
+    padding: 24px;
+    border-top: 3px solid var(--accent-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ach-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ach-category {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: rgba(255, 122, 48, 0.14);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.sample-badge {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-secondary);
+    border: 1px solid rgba(244, 162, 97, 0.4);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.ach-title {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+
+.ach-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.ach-meta {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-secondary);
+    margin-bottom: 16px;
+}
+
+.ach-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.ach-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    transition: color var(--transition);
+}
+
+.ach-link:hover {
+    color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   9. PROJECTS SECTION
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 26px;
+}
+
+.project-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-preview {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-preview img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.project-card:hover .project-preview img {
+    transform: scale(1.05);
+}
+
+.project-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-body h3 {
+    font-size: 1.18rem;
+    margin-bottom: 10px;
+}
+
+.project-body p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tech-tags span {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: var(--bg-primary);
+    color: var(--accent-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+}
+
+.project-links .btn {
+    flex: 1;
+}
+
+/* ==========================================================================
+   10. CERTIFICATIONS SECTION
+   ========================================================================== */
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+}
+
+.cert-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cert-badge {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background: rgba(255, 122, 48, 0.14);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.cert-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.cert-issuer {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.cert-date {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-secondary);
+    margin-bottom: 18px;
+}
+
+.cert-card .btn {
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   11. TIMELINE LAYOUT (ACTIVITIES & EDUCATION)
+   ========================================================================== */
+.timeline {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    padding-left: 28px;
+    border-left: 2px solid rgba(255, 122, 48, 0.4);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 0 3px rgba(255, 122, 48, 0.3);
+}
+
+.timeline-content {
+    padding: 22px 26px;
+}
+
+.timeline-date {
+    display: inline-block;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-secondary);
+    margin-bottom: 6px;
+}
+
+.timeline-content h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.edu-institution {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin-bottom: 8px;
+}
+
+.timeline-content p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   12. CONTACT SECTION
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-card {
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.info-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255, 122, 48, 0.15);
+    color: var(--accent-primary);
+    font-family: 'Fira Code', monospace;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.info-card h4 {
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+}
+
+.info-card a,
+.info-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+.info-card a:hover {
+    color: var(--accent-primary);
+}
+
+.contact-form {
+    padding: 30px;
+}
+
+.contact-form h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: #FF6B6B;
+}
+
+.error-msg {
+    display: block;
+    color: #FF6B6B;
+    font-size: 0.8rem;
+    min-height: 1.1rem;
+    margin-top: 4px;
+}
+
+.form-feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: rgba(255, 122, 48, 0.14);
+    border: 1px solid var(--accent-primary);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   13. FOOTER, BACK-TO-TOP & MODAL
+   ========================================================================== */
+.footer {
+    border-top: 1px solid var(--border-color);
+    padding: 32px 0;
+    text-align: center;
+    background-color: var(--bg-secondary);
+}
+
+.footer-content p {
+    font-size: 0.92rem;
+}
+
+.footer-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 122, 48, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all var(--transition);
+    z-index: 900;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 9, 22, 0.78);
+    backdrop-filter: blur(6px);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 1200;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 540px;
+    padding: 26px;
+    animation: modalPop 0.25s ease;
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--accent-primary);
+}
+
+.cert-preview-box {
+    background: var(--bg-primary);
+    border: 2px dashed var(--accent-secondary);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   14. SCROLL REVEAL ANIMATION
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   15. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 72px;
+        right: -100%;
+        width: 270px;
+        height: calc(100vh - 72px);
+        background-color: var(--bg-secondary);
+        border-left: 1px solid var(--border-color);
+        padding: 28px 24px;
+        transition: right 0.3s ease;
+    }
+
+    .nav-menu.open {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .profile-card {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 68px 0;
+    }
+
+    .about-pillars,
+    .about-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-spotlight {
+        padding: 30px 18px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
